@@ -1,87 +1,113 @@
-# Anatomy Atelier — مرسم التشريح التفاعلي
+# Anatomy Atelier
 
-> An interactive 3D anatomy atelier for the browser: ten organs, twelve languages, X-ray, cross-sections and labelling quizzes. Built with Vite, TypeScript and three.js.
+An interactive 3D anatomy atelier for the browser: ten organs, twelve languages, X-ray, cross-sections and labelling quizzes. Built with Vite, TypeScript and three.js.
 
-**المشروع الأصلي:** هذه إعادة بناء لمشروع [Anatomy Atelier](https://github.com/thebuggeddev/anatomy) من عمل [thebuggeddev](https://github.com/thebuggeddev).
-*Based on [Anatomy Atelier](https://github.com/thebuggeddev/anatomy) by thebuggeddev.*
+> Based on [Anatomy Atelier](https://github.com/thebuggeddev/anatomy) by [thebuggeddev](https://github.com/thebuggeddev).
 
-## ما هو المشروع؟
+## About
 
-تطبيق ويب لتعلّم تشريح جسم الإنسان بثلاثة أبعاد. تختار عضواً فيظهر مجسّمه، تدوّره وتقرّبه، تضغط على النقاط لتعرف أجزاءه،
-تقطعه لترى المقطع، ثم تختبر نفسك. كل شيء يعمل في المتصفح، بلا خادم ولا حساب.
+Anatomy Atelier is a web app for learning human anatomy in 3D. Pick an organ, rotate and zoom its model, tap the markers to learn its structures, slice it open to see a cross-section, then test yourself. Everything runs in the browser, with no backend and no account.
 
-- **10 أعضاء:** القلب، الدماغ، الرئتان، الكبد، الكليتان، العين، الأمعاء، المعدة، البنكرياس، الجلد.
-- **12 لغة:** العربية (مع RTL كامل)، الإنجليزية، الإسبانية، الهندية، الصينية، البرتغالية، الفرنسية، الألمانية، اليابانية، الروسية، الإندونيسية، الكورية.
-- **أدوات العارض:** دوران، تقريب، عزل، مقطع عرضي، شبكة سلكية، أشعة سينية، حركة العضو، مقارنة، التقاط صورة.
-- **للتعلّم:** معلومات أساسية لكل عضو، بطاقات تعلّم، دروس، اختبار تسمية، ملاحظات شخصية، حفظ الأعضاء.
-- **وضع فاتح وداكن**، وتصميم يناسب الجوال.
+## Features
 
-الملاحظات والمحفوظات ونتائج الاختبار تُحفظ في متصفحك فقط (`localStorage`).
+- **10 organs:** heart, brain, lungs, liver, kidneys, eye, intestine, stomach, pancreas and skin.
+- **12 languages:** English, Arabic (full right-to-left layout), Spanish, Hindi, Chinese, Portuguese, French, German, Japanese, Russian, Indonesian and Korean.
+- **Viewer tools:** rotate, zoom, isolate, cross-section, wireframe, X-ray, organ motion, compare and snapshot.
+- **Study tools:** key facts, learning cards, lessons, a labelling quiz, personal notes and saved organs.
+- **Light and dark themes**, with a layout that works on mobile.
 
-## طريقة التشغيل
+Notes, saved organs and quiz scores are stored only in your browser (`localStorage`).
 
-### المتطلبات
+## Getting started
 
-- [Node.js](https://nodejs.org) الإصدار 22.18 أو أحدث (ويأتي معه `npm`).
-- متصفح حديث يدعم WebGL.
+### Requirements
 
-### الخطوات
+- [Git](https://git-scm.com)
+- [Node.js](https://nodejs.org) 22.18 or newer (includes `npm`)
+- A modern browser with WebGL support
+
+### Install and run
+
+1. Clone the repository:
 
 ```bash
-git clone https://github.com/<اسم-المستخدم>/anatomy-atelier.git
+git clone https://github.com/x39OME/anatomy-atelier.git
+```
+
+2. Enter the project folder:
+
+```bash
 cd anatomy-atelier
+```
+
+3. Install the dependencies:
+
+```bash
 npm install
+```
+
+4. Start the development server:
+
+```bash
 npm run dev
 ```
 
-ثم افتح <http://localhost:5173>. سيحوّلك إلى لغة متصفحك، ويمكنك فتح لغة مباشرة مثل `/ar` أو `/en`.
+Then open <http://localhost:5173>. You are redirected to your browser's language, or you can open one directly, such as `/en` or `/ar`.
 
-### الأوامر
+### Scripts
 
-| الأمر | ماذا يفعل |
+| Command | What it does |
 |---|---|
-| `npm run dev` | تشغيل للتطوير مع تحديث فوري |
-| `npm run build` | فحص الأنواع، ثم البناء في `dist/`، ثم توليد صفحة HTML لكل لغة |
-| `npm run preview` | معاينة نسخة البناء محلياً |
-| `npm run i18n:audit` | فحص اتساق الترجمات |
-| `npm run i18n:export` | تصدير نصوص الترجمة |
+| `npm run dev` | Starts the development server with hot reload |
+| `npm run build` | Type-checks, builds into `dist/`, then generates an HTML page for each language |
+| `npm run preview` | Serves the production build locally |
+| `npm run i18n:audit` | Checks the translations for consistency |
+| `npm run i18n:export` | Exports the translation strings |
 
-### النشر
+## Deployment
 
-ناتج `npm run build` موقع ثابت داخل `dist/`، ويمكن رفعه على أي استضافة ثابتة. المشروع يحوي إعدادات التوجيه لـ Vercel
-(`vercel.json`) ولـ Netlify (`public/_redirects`). لتكون روابط SEO كاملة، اضبط متغير البيئة `SITE_URL` بعنوان موقعك قبل البناء.
+`npm run build` produces a static site in `dist/` that can be hosted on any static host. Routing is already configured for Vercel (`vercel.json`) and Netlify (`public/_redirects`).
 
-## الاستعمال
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Environment variable (optional) | `SITE_URL`: your site's address without a trailing slash, used for canonical and language links |
 
-- اسحب للتدوير، ومرّر للتكبير، واضغط على نقطة لمعرفة الجزء.
-- لوحة المفاتيح: الأسهم للتدوير، `+` و`-` للتقريب، `Esc` للإلغاء، `PageUp` و`PageDown` (أو `[` و`]`) لتبديل العضو.
-- **أداة الإحداثيات** للمطوّرين: افتح `/en?authoring=1` وانقر على سطح النموذج لتحصل على إحداثيات نقطة جديدة.
+## Controls
 
-## بنية المشروع
+- Drag to rotate, scroll to zoom, and select a marker to learn about that structure.
+- Keyboard: arrow keys rotate, `+` and `-` zoom, `Esc` deselects, and `PageUp` / `PageDown` (or `[` / `]`) switch organs.
+- **Authoring mode** for developers: open `/en?authoring=1` and click on a model to get the coordinates of a new marker.
+
+## Project structure
 
 ```
-index.html          هيكل الصفحة
-src/main.ts         الواجهة والحالة والأحداث
-src/viewer.ts       المشهد ثلاثي الأبعاد والأدوات والإضاءة
-src/organs/         محمّل نماذج GLB، والنموذج الإجرائي للمعدة
-src/orig/           قواميس الواجهة والأعضاء لـ 12 لغة، ومواضع النقاط
-src/content.ts      دمج القواميس مع الإضافات
-src/data.ts         ملاحظات موسّعة (عربي/إنجليزي)
-src/extras.ts       نصوص الميزات الإضافية ومحتوى المعدة
-src/style.css       التنسيق والوضعان الفاتح والداكن
-public/models/      المجسّمات
-public/anatomy/     الرسوم التوضيحية
-scripts/            توليد صفحات اللغات وفحص الترجمات
+index.html          Page shell
+src/main.ts         Interface, state and events
+src/viewer.ts       3D scene, viewer tools and lighting
+src/organs/         GLB model loader and the procedural stomach
+src/orig/           Interface and organ dictionaries for 12 languages, and marker positions
+src/content.ts      Merges the dictionaries with the extra content
+src/data.ts         Extended notes (Arabic and English)
+src/extras.ts       Text for the added features and the stomach
+src/style.css       Styles and the light and dark themes
+public/models/      3D models
+public/anatomy/     Illustrations
+scripts/            Language page generation and translation checks
 ```
 
-## التقنيات
+## Tech stack
 
-Vite 6 · TypeScript · three.js · three-mesh-bvh · lucide. بدون إطار واجهات.
+Vite 6, TypeScript, three.js, three-mesh-bvh and lucide. No UI framework.
 
-## ملاحظات مهمة
+## Limitations
 
-- **المصدر:** المجسّمات والرسوم والقواميس منقولة من [المشروع الأصلي](https://github.com/thebuggeddev/anatomy)، وهو بلا ملف ترخيص، فحقوقها لأصحابها.
-- المحتوى تعليمي ولم يراجعه مختص طبي، فلا يُعتمد عليه في أي قرار صحي.
-- المعدة نموذج مبني بالكود ومبسّط، بخلاف باقي المجسّمات.
-- المقطع العرضي للمجسّمات التسعة يعرض لوناً مسطحاً، لأنها قشور بلا أنسجة داخلية.
-- بعض الميزات المضافة نصوصها بالعربية والإنجليزية فقط، وباقي اللغات تعرضها بالإنجليزية.
+- The content is for education and has not been reviewed by a medical professional. Do not rely on it for health decisions.
+- The stomach is a simplified model generated in code, unlike the other organs.
+- The other nine models are hollow shells, so a cross-section shows a flat cut colour with no internal tissue.
+- Some added features have text in Arabic and English only; other languages show the English version.
+
+## Credits and licensing
+
+The 3D models, illustrations and dictionaries come from the [original project](https://github.com/thebuggeddev/anatomy) by [thebuggeddev](https://github.com/thebuggeddev). That repository has no license file, so the rights to those materials remain with their owners. This repository does not grant a license to them.
