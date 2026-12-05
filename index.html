@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d14" />
+    <script>
+      // applied before first paint so a saved light theme never flashes dark
+      try {
+        if (localStorage.getItem("atelier-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#f7f0e7";
+        }
+      } catch {}
+    </script>
+    <title>Anatomy Atelier — Interactive 3D Anatomy</title>
+    <meta name="description" content="Anatomy Atelier: interactive 3D anatomy — ten organs, X-ray, cross-sections, labelling quizzes and twelve languages." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anatomy Atelier" />
+    <meta property="og:title" content="Anatomy Atelier — Interactive 3D Anatomy" />
+    <meta property="og:description" content="Explore ten organs in 3D in twelve languages." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Anatomy Atelier — Interactive 3D Anatomy" />
+    <meta name="twitter:description" content="Explore ten organs in 3D in twelve languages." />
+    <meta name="twitter:image" content="/og.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="icon" href="/icon-512.png" sizes="512x512" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="canonical" href="/en" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <button class="brand" id="brand" type="button">
+          <strong>Anatomy Atelier<sup>✦</sup></strong>
+          <em id="tagline"></em>
+        </button>
+        <nav class="main-nav" id="nav" aria-label="Primary navigation"></nav>
+        <label class="search-box">
+          <span id="searchIcon"></span>
+          <input id="search" type="search" autocomplete="off" />
+        </label>
+        <div class="language-switcher" id="langSwitch">
+          <span id="langGlobe"></span>
+          <span class="language-current" id="langCurrent"></span>
+          <span id="langChevron"></span>
+          <select id="langSelect"></select>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button"></button>
+        <button class="profile" id="profile" type="button"><span>MA</span><i id="profileChevron"></i></button>
+        <button class="mobile-library-trigger" id="libTrigger" type="button"></button>
+      </header>
+
+      <div class="workspace">
+        <aside class="organ-library" id="library">
+          <div class="panel-heading">
+            <span id="libTitle"></span>
+            <button class="mobile-close" id="libClose" type="button"></button>
+            <button id="libSaved" type="button"></button>
+          </div>
+          <div class="organ-list" id="organList"></div>
+          <button class="view-all" id="viewAll" type="button"></button>
+          <blockquote id="quote"></blockquote>
+        </aside>
+
+        <section class="viewer-shell" id="viewer">
+          <div class="viewer-glow" id="glow"></div>
+          <div class="three-mount" id="gl"></div>
+          <div class="markers" id="markers"></div>
+
+          <div class="viewer-tools" id="toolbar" role="toolbar"></div>
+
+          <aside class="tip-note" id="tip"></aside>
+
+          <div class="hotspot-callout" id="callout" hidden></div>
+          <ul class="hotspot-index" id="hsIndex"></ul>
+
+          <div id="quizLayer"></div>
+          <div class="authoring-panel" id="authoring" hidden></div>
+
+          <div class="section-panel" id="sectionPanel" hidden>
+            <div class="seg" id="axisSeg"></div>
+            <label><span id="depthLabel"></span><input id="depth" type="range" min="-1.6" max="1.6" step="0.01" value="0" /></label>
+          </div>
+
+          <div class="glb-status" id="glbStatus" hidden></div>
+          <div class="model-loader" id="modelLoader" role="status" aria-live="polite" hidden></div>
+
+          <button class="auto-rotate" id="autoRotate" type="button"></button>
+          <div class="view-caption"><span id="capLabel"></span><strong id="capName"></strong></div>
+        </section>
+
+        <aside class="info-panel" id="info"></aside>
+      </div>
+
+      <section class="compare-strip" id="compare" hidden></section>
+      <section class="learning-cards" id="cards"></section>
+
+      <div id="modalRoot"></div>
+      <button class="drawer-backdrop" id="backdrop" type="button" hidden></button>
+
+      <div class="boot" id="loader">
+        <div class="ring"></div>
+        <div class="bar"><i id="loaderBar"></i></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
